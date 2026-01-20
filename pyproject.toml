@@ -1,0 +1,32 @@
+[project]
+name = "x-influencer-outreach"
+version = "0.1.0"
+description = "Discover crypto influencers on X and send outreach DMs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "OpenAI Codex"}]
+dependencies = [
+  "playwright>=1.45.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.2.1",
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+]
+
+[project.scripts]
+crypto-x = "x_influencer.cli:app"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
